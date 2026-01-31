@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Staking | BNB Smart Chain</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Stable CDN for Ethers.js -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js" type="application/javascript"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="brand">STAKE<span>BSC</span></div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Stake</a>
+                <a href="stats.html">Global Stats</a>
+            </div>
+            <button id="connectBtn" class="btn btn-primary">Connect Wallet</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div id="networkWarning" class="alert alert-danger hidden">
+            Please switch to <strong>BNB Smart Chain Testnet</strong> (Chain ID: 97).
+        </div>
+
+        <section class="dashboard-grid">
+            <div class="card card-stats">
+                <h3>Account Overview</h3>
+                <div class="address-display" id="userAddress">Not Connected</div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <label>Wallet Balance</label>
+                        <div class="value"><span id="walletBalance">0.00</span> <small>USDT</small></div>
+                    </div>
+                    <div class="stat-item">
+                        <label>Staked Amount</label>
+                        <div class="value"><span id="stakedAmount">0.00</span> <small>USDT</small></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-rewards">
+                <h3>Rewards</h3>
+                <div class="reward-value">
+                    <span id="pendingRewards">0.0000</span>
+                    <small>USDT</small>
+                </div>
+                <button id="claimBtn" class="btn btn-secondary btn-full" disabled>Claim Rewards</button>
+            </div>
+
+            <div class="card card-action">
+                <h3>Stake USDT</h3>
+                <p class="input-label">Amount (Min 1 USDT)</p>
+                <div class="input-group">
+                    <input type="number" id="stakeAmount" placeholder="0.0" min="1" step="any">
+                    <span class="input-suffix">USDT</span>
+                </div>
+                <div class="button-group">
+                    <button id="stakeBtn" class="btn btn-primary btn-full" disabled>Stake Now</button>
+                    <button id="unstakeBtn" class="btn btn-outline btn-full" disabled>Unstake All</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="txStatus" class="tx-status hidden">
+            <div class="spinner"></div>
+            <p id="txStatusMessage">Processing...</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 STAKEBSC. Secure Staking on BNB Testnet.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
